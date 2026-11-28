@@ -89,9 +89,21 @@
         <div class="quick-card">
           <div class="qc-icon">🛡️</div>
           <div>
-            <h3 id="oKpiPlan">₹999/mo</h3>
+            <h3 id="oKpiPlan">₹999 / month</h3>
             <p id="oKpiLicense">Pro Active</p>
           </div>
+        </div>
+      </div>
+
+      <!-- Membership Management -->
+      <div class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+        <div>
+          <h2 style="font-size:1.05rem;margin-bottom:4px;">💳 Monthly Membership Plan (₹999 / month)</h2>
+          <p id="oMembershipInfo" style="font-size:0.82rem;color:var(--text-muted);">Status: Active • Billed monthly at ₹999/month. Cancel anytime.</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-outline btn-sm" id="oCancelMembershipBtn">Cancel Membership</button>
+          <button type="button" class="btn btn-sm" style="background:var(--red-soft);color:#f87171;" id="oDeleteRestBtn">🗑️ Delete Restaurant</button>
         </div>
       </div>
 
@@ -233,9 +245,9 @@
           </div>
 
           <div class="form-group">
-            <label>Membership Payment Method (₹999)</label>
+            <label>Monthly Membership Payment (₹999 / month)</label>
             <div class="option-grid" id="memPayMethods">
-              <button type="button" class="option-pill selected" data-method="UPI">📱 UPI (₹999)</button>
+              <button type="button" class="option-pill selected" data-method="UPI">📱 UPI (₹999/mo)</button>
               <button type="button" class="option-pill" data-method="Card">💳 Card</button>
               <button type="button" class="option-pill" data-method="NetBanking">🏦 NetBanking</button>
             </div>
@@ -243,7 +255,7 @@
 
           <div id="memPanelUPI" style="background:var(--surface-2);padding:12px;border-radius:12px;margin-bottom:14px;text-align:center;">
             <div class="qr-box" id="memUpiQr" style="margin-bottom:8px;"></div>
-            <div style="font-size:0.78rem;color:var(--text-muted);">Pay ₹999 to DineFlow SaaS • <code>dineflow.saas@okicici</code></div>
+            <div style="font-size:0.78rem;color:var(--text-muted);">Pay ₹999/month to DineFlow SaaS • <code>dineflow.saas@okicici</code></div>
           </div>
 
           <div id="memPanelCard" class="hidden" style="background:var(--surface-2);padding:12px;border-radius:12px;margin-bottom:14px;">

@@ -624,6 +624,36 @@ async function requestHandler(req, res) {
     }
   }
 
+  if (method === 'PATCH' && pathname.startsWith('/api/restaurants/') && pathname.endsWith('/cancel-membership')) {
+    const parts = pathname.split('/');
+    const slug = parts[3];
+    const store = readStore();
+    const rest = store.restaurants.find((r) => r.slug === slug);
+    if (!rest) return sendJson(res, 404, { error: 'Restaurant not found' });
+
+    rest.plan.status = 'Cancelled';
+    rest.plan.cancelledAt = new Date().toISOString();
+    writeStore(store);
+    return sendJson(res, 200, rest);
+  }
+
+  if (method === 'DELETE' && pathname.startsWith('/api/restaurants/')) {
+    const slug = pathname.split('/')[3];
+    const store = readStore();
+    const idx = store.restaurants.findIndex((r) => r.slug === slug);
+    if (idx === -1) return sendJson(res, 404, { error: 'Restaurant not found' });
+    if (store.restaurants.length <= 1) {
+      return sendJson(res, 400, { error: 'Cannot delete the last restaurant. You can cancel its membership instead.' });
+    }
+
+    store.restaurants.splice(idx, 1);
+    store.orders = store.orders.filter((o) => o.restaurantSlug !== slug);
+    store.waiterCalls = store.waiterCalls.filter((c) => c.restaurantSlug !== slug);
+    store.coupons = store.coupons.filter((c) => c.restaurantSlug !== slug);
+    writeStore(store);
+    return sendJson(res, 200, { deleted: true, slug });
+  }
+
   // Config & Menu (scoped by ?r=<slug>)
   if (method === 'GET' && pathname === '/api/config') {
     const store = readStore();

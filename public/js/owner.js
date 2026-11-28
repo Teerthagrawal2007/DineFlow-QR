@@ -107,8 +107,14 @@
     $('oKpiRevenue').textContent = `₹${rev}`;
     $('oKpiOrders').textContent = String(orders.length);
     $('oKpiMenu').textContent = String(menu.length);
-    $('oKpiPlan').textContent = `₹${config.plan?.fee || 999}/mo`;
-    $('oKpiLicense').textContent = `Key: ${config.plan?.licenseKey || 'ACTIVE'}`;
+    const planStatus = config.plan?.status || 'Active';
+    $('oKpiPlan').textContent = `₹${config.plan?.fee || 999} / month`;
+    $('oKpiLicense').textContent = `${planStatus} • ${config.plan?.licenseKey || 'ACTIVE'}`;
+    $('oMembershipInfo').textContent = planStatus === 'Cancelled'
+      ? `Status: Cancelled • ₹999/month plan cancelled on ${new Date(config.plan.cancelledAt).toLocaleDateString()}.`
+      : `Status: Active • Billed monthly at ₹999/month (License: ${config.plan?.licenseKey || 'ACTIVE'}). Cancel anytime.`;
+    $('oCancelMembershipBtn').disabled = planStatus === 'Cancelled';
+    $('oCancelMembershipBtn').textContent = planStatus === 'Cancelled' ? 'Membership Cancelled' : 'Cancel Membership';
 
     $('oSvcWaiter').checked = config.services?.waiterCall !== false;
     $('oSvcWifi').checked = config.services?.wifiAccess !== false;
@@ -218,6 +224,34 @@
     if (res.ok) {
       showToast('Services, Wi-Fi & UPI settings saved!');
     }
+  });
+
+  $('oCancelMembershipBtn').addEventListener('click', async () => {
+    if (!confirm(`Cancel the ₹999/month membership for ${config.name}?`)) return;
+    const res = await fetch(`/api/restaurants/${encodeURIComponent(slug)}/cancel-membership`, {
+      method: 'PATCH'
+    });
+    if (res.ok) {
+      showToast('Monthly membership cancelled.');
+      await loadRestaurants();
+      await loadOwnerContext();
+    }
+  });
+
+  $('oDeleteRestBtn').addEventListener('click', async () => {
+    if (!confirm(`Permanently delete ${config.name} and all its menu/orders?`)) return;
+    const res = await fetch(`/api/restaurants/${encodeURIComponent(slug)}`, {
+      method: 'DELETE'
+    });
+    const data = await res.json();
+    if (!res.ok) {
+      showToast(data.error || 'Could not delete restaurant.');
+      return;
+    }
+    showToast('Restaurant deleted.');
+    slug = 'darbar-tandoor';
+    await loadRestaurants();
+    await loadOwnerContext();
   });
 
   // Onboarding Tab
