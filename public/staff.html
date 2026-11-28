@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Staff &amp; Kitchen Dashboard — Darbar &amp; Tandoor</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-logo">🪔</div>
+        <div>
+          <div class="brand-title">Darbar &amp; Tandoor — Staff Command</div>
+          <div class="brand-sub">Live Orders, Waiter Calls &amp; Table QR Generator</div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <a href="/?table=T-01" class="btn btn-outline btn-sm" style="text-decoration:none;">🍽️ Open Customer View</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="staff-grid">
+      <!-- Left: Waiter Calls + QR Generator -->
+      <div>
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+            <h2 style="font-size:1.05rem;">🔔 Waiter Call Queue</h2>
+            <span class="badge-dot" id="staffCallCount">0</span>
+          </div>
+          <div id="staffCallsList"></div>
+        </div>
+
+        <div class="card">
+          <h2 style="font-size:1.05rem;margin-bottom:8px;">📱 Table QR Code Generator</h2>
+          <p style="font-size:0.82rem;color:var(--text-muted);margin-bottom:12px;">Print and place on tables. Scanning opens the customer ordering app bound to that table.</p>
+          <div style="display:flex;gap:8px;margin-bottom:14px;">
+            <select id="qrTableSelect" class="input-field"></select>
+            <button class="btn btn-outline btn-sm" onclick="window.print()">🖨️ Print</button>
+          </div>
+          <div style="text-align:center;">
+            <div class="qr-box" id="tableQrBox"></div>
+            <div style="margin-top:8px;font-size:0.82rem;font-weight:700;" id="tableQrUrl"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Live Kitchen Orders -->
+      <div>
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+            <h2 style="font-size:1.05rem;">🍳 Live Kitchen Orders</h2>
+            <span class="badge-dot" id="staffOrderCount">0</span>
+          </div>
+          <div id="staffOrdersList"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="/js/qr.js"></script>
+  <script src="/js/staff.js"></script>
+</body>
+</html>

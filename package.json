@@ -1,0 +1,17 @@
+{
+  "name": "dineflow-qr-waiter",
+  "version": "1.0.0",
+  "description": "Smart QR Table Ordering, Waiter Call, Wi-Fi Access, Waiting-Time Mini-Games with Coupon Rewards, and Multi-Mode Payment System for Restaurants",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [
+    "restaurant",
+    "qr-menu",
+    "waiter-call",
+    "upi-payment",
+    "gamification"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,75 @@
+{
+  "orders": [
+    {
+      "id": "ORD-164290",
+      "table": "T-03",
+      "customerName": "Guest",
+      "items": [
+        {
+          "id": "m3",
+          "name": "Smoked Paneer Tikka",
+          "emoji": "🍢",
+          "portion": "Full / Sharing (+₹120)",
+          "spice": "Medium (Desi)",
+          "addons": [],
+          "notes": "",
+          "qty": 1,
+          "unitPrice": 440
+        }
+      ],
+      "subtotal": 440,
+      "discount": 44,
+      "couponCode": "WELCOME10",
+      "tax": 20,
+      "tip": 0,
+      "total": 416,
+      "paymentMethod": "Cash",
+      "paymentStatus": "Paid",
+      "paymentRef": null,
+      "status": "Served",
+      "createdAt": "2026-11-28T19:29:24.290Z",
+      "updatedAt": "2026-11-28T19:29:53.021Z"
+    }
+  ],
+  "waiterCalls": [
+    {
+      "id": "CALL-07593",
+      "table": "T-01",
+      "reason": "Water / Refill",
+      "note": "",
+      "status": "Resolved",
+      "createdAt": "2026-11-28T12:51:47.593Z",
+      "updatedAt": "2026-11-28T12:51:53.020Z"
+    }
+  ],
+  "coupons": [
+    {
+      "code": "MEM1201J25",
+      "discountPercent": 0,
+      "flatDiscount": 120,
+      "label": "₹120 OFF (Memory Match Winner)",
+      "game": "Memory Match",
+      "table": "T-01",
+      "used": false,
+      "createdAt": "2026-11-28T12:51:14.706Z"
+    },
+    {
+      "code": "VIP200O47",
+      "discountPercent": 20,
+      "flatDiscount": 0,
+      "label": "20% OFF (Flavor Wheel)",
+      "game": "Flavor Wheel",
+      "table": "T-01",
+      "used": false,
+      "createdAt": "2026-11-28T12:50:42.103Z"
+    },
+    {
+      "code": "WELCOME10",
+      "discountPercent": 10,
+      "flatDiscount": 0,
+      "label": "10% Welcome Discount",
+      "table": "ALL",
+      "used": false
+    }
+  ]
+}

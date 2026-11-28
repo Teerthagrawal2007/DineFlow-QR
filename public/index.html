@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Darbar & Tandoor — Smart QR Table Waiter</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-logo">🪔</div>
+        <div>
+          <h1 id="restName">Darbar & Tandoor</h1>
+          <p id="restTagline">Royal Indian Kitchen & Chai Bar</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="table-pill">
+          <span>📍 Table</span>
+          <select id="tableSelect" aria-label="Select Table"></select>
+        </div>
+        <button class="icon-btn" id="openWifiBtn">📶 Free Wi-Fi</button>
+        <a class="icon-btn" href="/staff" title="Waiter & Kitchen Dashboard">🧑‍🍳 Staff Panel</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Main Navigation Tabs -->
+    <nav class="nav-tabs">
+      <button class="nav-tab active" data-tab="menu">🍽️ Menu</button>
+      <button class="nav-tab" data-tab="arcade">🎮 Play & Win <span class="badge" id="couponBadge">1</span></button>
+      <button class="nav-tab" data-tab="orders">🧾 My Orders <span class="badge hidden" id="ordersBadge">0</span></button>
+    </nav>
+
+    <!-- TAB 1: MENU -->
+    <section id="tab-menu">
+      <div class="hero-strip">
+        <button class="quick-card" id="heroCallWaiter">
+          <div class="qc-icon">🔔</div>
+          <div>
+            <h3>Need Help? Call Waiter</h3>
+            <p>Confused about a dish or need water? Tap for instant service.</p>
+          </div>
+        </button>
+        <button class="quick-card" id="heroWifi">
+          <div class="qc-icon">📶</div>
+          <div>
+            <h3>Complimentary 5G Wi-Fi</h3>
+            <p>Scan QR or tap to copy guest Wi-Fi password.</p>
+          </div>
+        </button>
+        <button class="quick-card" id="heroGames">
+          <div class="qc-icon">🎁</div>
+          <div>
+            <h3>Play & Win Coupons</h3>
+            <p>Spin the wheel & play mini-games while we cook!</p>
+          </div>
+        </button>
+      </div>
+
+      <div class="controls-row">
+        <div class="search-box">
+          <span>🔍</span>
+          <input type="text" id="searchInput" placeholder="Search dishes, ingredients..." />
+        </div>
+        <div class="diet-filters" id="dietFilters">
+          <button class="chip active" data-diet="All">All</button>
+          <button class="chip" data-diet="Veg">🟢 Veg</button>
+          <button class="chip" data-diet="Vegan">🌱 Vegan</button>
+          <button class="chip" data-diet="Non-Veg">🔴 Non-Veg</button>
+          <button class="chip" data-diet="Special">⭐ Chef's Special</button>
+        </div>
+      </div>
+
+      <div class="category-pills" id="categoryPills"></div>
+      <div class="menu-grid" id="menuGrid"></div>
+    </section>
+
+    <!-- TAB 2: ARCADE & REWARDS -->
+    <section id="tab-arcade" class="hidden">
+      <div class="panel" style="margin-bottom:18px;">
+        <h2>🎟️ Your Coupon Wallet</h2>
+        <p style="font-size:0.84rem;color:var(--text-muted);">Win games below to unlock instant discount coupons. Tap any coupon to apply it at checkout!</p>
+        <div class="coupon-list" id="couponWallet"></div>
+      </div>
+
+      <div class="arcade-grid">
+        <!-- Game 1: Spin the Wheel -->
+        <div class="game-card">
+          <h3>🎡 Spin the Flavor Wheel</h3>
+          <p style="font-size:0.82rem;color:var(--text-muted);">Spin once per round to win up to 20% OFF or ₹150 OFF!</p>
+          <div class="wheel-wrap">
+            <div class="wheel-pointer">▼</div>
+            <canvas id="wheelCanvas" width="220" height="220"></canvas>
+            <button class="primary-btn" id="spinBtn">Spin & Win</button>
+            <div id="wheelResult" style="font-size:0.86rem;text-align:center;"></div>
+          </div>
+        </div>
+
+        <!-- Game 2: Memory Match -->
+        <div class="game-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <h3>🧠 Chef's Memory Match</h3>
+            <button class="chip" id="resetMemoryBtn">↻ Reset</button>
+          </div>
+          <p id="memoryStatus" style="font-size:0.82rem;color:var(--text-muted);">Match all 6 pairs to win ₹120 OFF!</p>
+          <div class="memory-grid" id="memoryGrid"></div>
+        </div>
+
+        <!-- Game 3: Foodie Trivia -->
+        <div class="game-card">
+          <h3>🏆 Foodie Trivia Challenge</h3>
+          <p style="font-size:0.82rem;color:var(--text-muted);">Answer 2/3 culinary questions right to win 15% OFF!</p>
+          <div id="triviaBox"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: MY ORDERS -->
+    <section id="tab-orders" class="hidden">
+      <div class="panel">
+        <h2>🧾 Live Orders & Receipts (<span id="ordersTableLabel">T-01</span>)</h2>
+        <div id="ordersList"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Sticky Bottom Bar -->
+  <div class="bottom-bar">
+    <button class="call-waiter-fab" id="fabCallWaiter">🔔 Call Waiter</button>
+    <button class="cart-bar hidden" id="cartBar">
+      <span id="cartSummaryText">0 items</span>
+      <span id="cartTotalText">₹0 →</span>
+    </button>
+  </div>
+
+  <!-- Dish Customization Modal -->
+  <div class="modal-backdrop" id="itemModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="mItemTitle">Customize Dish</h2>
+        <button class="close-btn" data-close="itemModal">✕</button>
+      </div>
+      <p id="mItemDesc" style="font-size:0.85rem;color:var(--text-muted);margin-bottom:14px;"></p>
+
+      <div class="form-group">
+        <label>Portion Size</label>
+        <div class="option-grid" id="portionOptions">
+          <button class="option-pill selected" data-portion="Half / Regular" data-extra="0">Half / Regular</button>
+          <button class="option-pill" data-portion="Full / Sharing (+₹120)" data-extra="120">Full / Sharing (+₹120)</button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Spice Level</label>
+        <div class="option-grid" id="spiceOptions">
+          <button class="option-pill" data-spice="Mild">Mild</button>
+          <button class="option-pill selected" data-spice="Medium (Desi)">Medium (Desi)</button>
+          <button class="option-pill" data-spice="Teekha Spicy">🌶️ Teekha</button>
+          <button class="option-pill" data-spice="Extra Hot">🔥 Kolhapuri</button>
+        </div>
+      </div>
+
+      <div class="form-group" id="addonsGroup">
+        <label>Optional Add-ons</label>
+        <div id="addonsList"></div>
+      </div>
+
+      <div class="form-group">
+        <label>Special Cooking / Jain / Allergy Requirements</label>
+        <textarea class="form-textarea" id="itemNotes" rows="2" placeholder="e.g., Jain (no onion/garlic), less ghee, nut allergy..."></textarea>
+      </div>
+
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+        <span style="font-weight:600;">Quantity</span>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <button class="icon-btn" id="qtyMinus">−</button>
+          <strong id="mQty">1</strong>
+          <button class="icon-btn" id="qtyPlus">+</button>
+        </div>
+      </div>
+
+      <button class="primary-btn" id="addToCartConfirm">Add to Order • ₹0</button>
+    </div>
+  </div>
+
+  <!-- Call Waiter Modal -->
+  <div class="modal-backdrop" id="waiterModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>🔔 Call Waiter to <span id="waiterTableBadge">T-01</span></h2>
+        <button class="close-btn" data-close="waiterModal">✕</button>
+      </div>
+      <p style="font-size:0.84rem;color:var(--text-muted);margin-bottom:12px;">Select why you need a waiter so they can assist you right away:</p>
+
+      <div class="option-grid" id="waiterReasons" style="margin-bottom:14px;">
+        <button class="option-pill selected" data-reason="Need Menu Help">📖 Menu Help</button>
+        <button class="option-pill" data-reason="Water / Refill">💧 Water / Refill</button>
+        <button class="option-pill" data-reason="Extra Cutlery">🍴 Extra Cutlery</button>
+        <button class="option-pill" data-reason="Allergy Question">⚠️ Allergy Info</button>
+        <button class="option-pill" data-reason="Clean Table">✨ Clean Table</button>
+        <button class="option-pill" data-reason="Request Bill / Cash">💵 Bill / Cash</button>
+      </div>
+
+      <div class="form-group">
+        <label>Additional Note (Optional)</label>
+        <textarea class="form-textarea" id="waiterNote" rows="2" placeholder="e.g., Please explain the chef's special..."></textarea>
+      </div>
+
+      <button class="primary-btn" id="sendWaiterCallBtn">Notify Waiter Now</button>
+    </div>
+  </div>
+
+  <!-- Wi-Fi Modal -->
+  <div class="modal-backdrop" id="wifiModal">
+    <div class="modal" style="text-align:center;">
+      <div class="modal-header">
+        <h2>📶 Complimentary Guest Wi-Fi</h2>
+        <button class="close-btn" data-close="wifiModal">✕</button>
+      </div>
+      <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:14px;">Scan the QR code with your phone camera to connect automatically while you wait.</p>
+      <div class="qr-box" id="wifiQrContainer" style="margin-bottom:14px;"></div>
+      <div style="background:var(--surface-2);padding:12px;border-radius:12px;margin-bottom:14px;text-align:left;">
+        <div style="font-size:0.78rem;color:var(--text-muted);">Network Name (SSID)</div>
+        <div style="font-weight:700;margin-bottom:8px;" id="wifiSsidText">-</div>
+        <div style="font-size:0.78rem;color:var(--text-muted);">Password</div>
+        <div style="font-weight:700;font-family:monospace;font-size:1rem;color:var(--accent);" id="wifiPassText">-</div>
+      </div>
+      <button class="primary-btn" id="copyWifiBtn">📋 Copy Wi-Fi Password</button>
+    </div>
+  </div>
+
+  <!-- Cart & Checkout Modal -->
+  <div class="modal-backdrop" id="cartModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>🛒 Your Order & Checkout</h2>
+        <button class="close-btn" data-close="cartModal">✕</button>
+      </div>
+
+      <div id="cartItemsList" style="margin-bottom:14px;"></div>
+
+      <div class="form-group">
+        <label>Guest Name (Optional)</label>
+        <input class="form-input" id="guestName" placeholder="e.g., Aarav" />
+      </div>
+
+      <div class="form-group">
+        <label>Discount Coupon</label>
+        <div style="display:flex;gap:8px;">
+          <input class="form-input" id="couponInput" placeholder="Enter code (e.g. WELCOME10)" />
+          <button class="icon-btn accent" id="applyCouponBtn">Apply</button>
+        </div>
+        <div id="couponFeedback" style="font-size:0.8rem;margin-top:5px;"></div>
+      </div>
+
+      <div class="form-group">
+        <label>Add Tip for Your Waiter</label>
+        <div class="option-grid" id="tipOptions">
+          <button class="option-pill selected" data-tip="0">No Tip</button>
+          <button class="option-pill" data-tip="30">₹30</button>
+          <button class="option-pill" data-tip="50">₹50</button>
+          <button class="option-pill" data-tip="100">₹100</button>
+        </div>
+      </div>
+
+      <div style="background:var(--surface-2);padding:12px;border-radius:12px;margin-bottom:14px;font-size:0.88rem;" id="billSummary"></div>
+
+      <div class="form-group">
+        <label>Choose Payment Method</label>
+        <div class="option-grid" id="paymentMethods">
+          <button class="option-pill selected" data-method="UPI">📱 UPI</button>
+          <button class="option-pill" data-method="Card">💳 Credit / Debit</button>
+          <button class="option-pill" data-method="Cash">💵 Cash at Table</button>
+        </div>
+      </div>
+
+      <!-- UPI Panel -->
+      <div id="payPanelUPI" style="background:var(--surface-2);padding:14px;border-radius:12px;margin-bottom:14px;text-align:center;">
+        <div class="qr-box" id="upiQrBox" style="margin-bottom:10px;"></div>
+        <div style="font-size:0.82rem;color:var(--text-muted);">Scan with GPay, PhonePe, Paytm or any UPI app</div>
+        <div style="font-family:monospace;font-weight:700;color:var(--accent);margin-top:4px;" id="upiVpaText"></div>
+      </div>
+
+      <!-- Card Panel -->
+      <div id="payPanelCard" class="hidden" style="background:var(--surface-2);padding:14px;border-radius:12px;margin-bottom:14px;">
+        <div class="form-group">
+          <label>Card Number</label>
+          <input class="form-input" id="cardNumber" maxlength="19" placeholder="4532 •••• •••• 8841" />
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div class="form-group" style="margin-bottom:0;">
+            <label>Expiry</label>
+            <input class="form-input" id="cardExpiry" maxlength="5" placeholder="09/29" />
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label>CVV</label>
+            <input class="form-input" id="cardCvv" type="password" maxlength="4" placeholder="•••" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Cash Panel -->
+      <div id="payPanelCash" class="hidden" style="background:var(--surface-2);padding:14px;border-radius:12px;margin-bottom:14px;font-size:0.85rem;color:var(--text-muted);">
+        💵 Your order will be sent to the kitchen immediately. A waiter will collect the cash at your table.
+      </div>
+
+      <button class="primary-btn" id="placeOrderBtn">Confirm & Pay ₹0</button>
+    </div>
+  </div>
+
+  <!-- Receipt Modal -->
+  <div class="modal-backdrop" id="receiptModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>✅ Order Confirmed!</h2>
+        <button class="close-btn" data-close="receiptModal">✕</button>
+      </div>
+      <div id="receiptBody"></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px;">
+        <button class="secondary-btn" onclick="window.print()">🖨️ Print Receipt</button>
+        <button class="primary-btn" id="receiptPlayBtn">🎮 Play While Waiting</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="/js/qr.js"></script>
+  <script src="/js/games.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
