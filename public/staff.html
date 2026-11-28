@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Staff &amp; Kitchen Dashboard — DineFlow QR</title>
+  <title>Staff &amp; Kitchen Operations — DineFlow QR</title>
   <link rel="stylesheet" href="/css/styles.css" />
 </head>
 <body>
@@ -12,8 +12,8 @@
       <div class="brand">
         <div class="brand-logo" id="staffLogo">🪔</div>
         <div>
-          <div class="brand-title" id="staffRestName">Darbar &amp; Tandoor — Staff Command</div>
-          <div class="brand-sub" id="staffPlanBadge">DineFlow Pro • Live Orders, Menu &amp; QR</div>
+          <div class="brand-title" id="staffRestName">Darbar &amp; Tandoor — Staff &amp; Kitchen</div>
+          <div class="brand-sub">Live Orders, Waiter Call Queue &amp; Table QR Print</div>
         </div>
       </div>
       <div class="topbar-actions">
@@ -21,47 +21,13 @@
           <span>🏪</span>
           <select id="staffRestSelect" aria-label="Select Restaurant"></select>
         </div>
-        <a id="staffCustLink" href="/?table=T-01" class="btn btn-outline btn-sm" style="text-decoration:none;">🍽️ Customer View</a>
-        <a href="/partners" class="btn btn-primary btn-sm" style="text-decoration:none;">+ Add Restaurant (₹999)</a>
       </div>
     </div>
   </header>
 
   <main class="container">
-    <!-- KPI Summary Strip -->
-    <div class="hero-strip" style="margin-bottom:18px;">
-      <div class="quick-card">
-        <div class="qc-icon">💰</div>
-        <div>
-          <h3 id="kpiRevenue">₹0</h3>
-          <p>Today's Revenue</p>
-        </div>
-      </div>
-      <div class="quick-card">
-        <div class="qc-icon">🍳</div>
-        <div>
-          <h3 id="kpiActiveOrders">0</h3>
-          <p>Active Kitchen Orders</p>
-        </div>
-      </div>
-      <div class="quick-card">
-        <div class="qc-icon">🔔</div>
-        <div>
-          <h3 id="kpiOpenCalls">0</h3>
-          <p>Open Waiter Calls</p>
-        </div>
-      </div>
-      <div class="quick-card">
-        <div class="qc-icon">📋</div>
-        <div>
-          <h3 id="kpiMenuCount">0</h3>
-          <p>Menu Dishes</p>
-        </div>
-      </div>
-    </div>
-
     <div class="staff-grid">
-      <!-- Left: Waiter Calls + QR Generator + Services -->
+      <!-- Left: Waiter Calls + QR Generator -->
       <div>
         <div class="card">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
@@ -72,28 +38,8 @@
         </div>
 
         <div class="card">
-          <h2 style="font-size:1.05rem;margin-bottom:8px;">⚙️ Restaurant Services</h2>
-          <p style="font-size:0.8rem;color:var(--text-muted);margin-bottom:10px;">Enable or disable customer-facing features for this restaurant in real time.</p>
-          <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:10px;">
-            <label class="addon-row" style="margin-bottom:0;cursor:pointer;">
-              <span>🔔 One-Tap Call Waiter</span>
-              <input type="checkbox" id="toggleSvcWaiter" />
-            </label>
-            <label class="addon-row" style="margin-bottom:0;cursor:pointer;">
-              <span>📶 Complimentary Wi-Fi QR</span>
-              <input type="checkbox" id="toggleSvcWifi" />
-            </label>
-            <label class="addon-row" style="margin-bottom:0;cursor:pointer;">
-              <span>🎮 Waiting-Time Arcade &amp; Coupons</span>
-              <input type="checkbox" id="toggleSvcArcade" />
-            </label>
-          </div>
-          <button class="btn btn-soft btn-sm" id="saveServicesBtn">Save Service Settings</button>
-        </div>
-
-        <div class="card">
           <h2 style="font-size:1.05rem;margin-bottom:8px;">📱 Table QR Code Generator</h2>
-          <p style="font-size:0.82rem;color:var(--text-muted);margin-bottom:12px;">Print and place on tables. Scanning opens your restaurant's ordering app bound to that table.</p>
+          <p style="font-size:0.82rem;color:var(--text-muted);margin-bottom:12px;">Print and place on tables. Scanning opens the customer ordering page for that table.</p>
           <div style="display:flex;gap:8px;margin-bottom:14px;">
             <select id="qrTableSelect" class="input-field"></select>
             <button class="btn btn-outline btn-sm" onclick="window.print()">🖨️ Print</button>
@@ -105,7 +51,7 @@
         </div>
       </div>
 
-      <!-- Right: Live Kitchen Orders + Menu Manager -->
+      <!-- Right: Live Kitchen Orders -->
       <div>
         <div class="card">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
@@ -113,28 +59,6 @@
             <span class="badge-dot" id="staffOrderCount">0</span>
           </div>
           <div id="staffOrdersList"></div>
-        </div>
-
-        <div class="card">
-          <h2 style="font-size:1.05rem;margin-bottom:10px;">🍽️ Menu Manager</h2>
-          <div style="display:grid;grid-template-columns:1fr 90px;gap:8px;margin-bottom:8px;">
-            <input class="form-input" id="newDishName" placeholder="New Dish Name *" />
-            <input class="form-input" id="newDishPrice" type="number" placeholder="₹ Price *" />
-          </div>
-          <div style="display:grid;grid-template-columns:1fr 110px 80px;gap:8px;margin-bottom:8px;">
-            <input class="form-input" id="newDishCat" placeholder="Category (e.g. Curries & Mains)" value="Curries & Mains" />
-            <select class="form-select" id="newDishDiet">
-              <option value="Veg">Veg</option>
-              <option value="Vegan">Vegan</option>
-              <option value="Non-Veg">Non-Veg</option>
-            </select>
-            <input class="form-input" id="newDishEmoji" placeholder="Emoji" value="🍛" />
-          </div>
-          <div style="display:flex;gap:8px;align-items:center;margin-bottom:14px;">
-            <input class="form-input" id="newDishDesc" placeholder="Short description (optional)" />
-            <button class="btn btn-primary btn-sm" id="addDishBtn" style="white-space:nowrap;">+ Add Dish</button>
-          </div>
-          <div id="staffMenuList"></div>
         </div>
       </div>
     </div>

@@ -421,7 +421,7 @@ const MIME_TYPES = {
 function serveStatic(req, res, pathname) {
   let target = pathname === '/' ? '/index.html' : pathname;
   if (target === '/staff') target = '/staff.html';
-  if (target === '/partners' || target === '/onboard') target = '/partners.html';
+  if (target === '/owner' || target === '/partners' || target === '/onboard') target = '/owner.html';
 
   const safePath = path.normalize(target).replace(/^(\.\.[/\\])+/, '');
   const fullPath = path.join(PUBLIC_DIR, safePath);
@@ -932,7 +932,7 @@ if (require.main === module) {
   server.listen(PORT, () => {
     console.log(`DineFlow QR Server running at http://localhost:${PORT}`);
     console.log(`Customer Table View: http://localhost:${PORT}/?table=T-01`);
-    console.log(`Waiter & Kitchen Staff Dashboard: http://localhost:${PORT}/staff`);
-    console.log(`Partner Onboarding (₹999 Plan): http://localhost:${PORT}/partners`);
+    console.log(`Staff & Kitchen Dashboard: http://localhost:${PORT}/staff`);
+    console.log(`Owner Portal (₹999 Plan): http://localhost:${PORT}/owner`);
   });
 }

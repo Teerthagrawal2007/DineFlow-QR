@@ -96,7 +96,6 @@
     $('restName').textContent = state.config.name;
     $('restTagline').textContent = state.config.tagline;
     document.title = `${state.config.name} — Smart QR Table Waiter`;
-    $('staffLinkBtn').href = `/staff?r=${encodeURIComponent(state.slug)}`;
 
     applyServiceToggles();
     syncTableLabels();

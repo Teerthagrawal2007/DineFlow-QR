@@ -2,7 +2,6 @@
   let slug = 'darbar-tandoor';
   let config = null;
   let restaurants = [];
-  let menu = [];
 
   const $ = (id) => document.getElementById(id);
 
@@ -47,22 +46,12 @@
   }
 
   async function loadRestaurantContext() {
-    const rQuery = `r=${encodeURIComponent(slug)}`;
-    const [cfgRes, menuRes] = await Promise.all([
-      fetch(`/api/config?${rQuery}`),
-      fetch(`/api/menu?${rQuery}`)
-    ]);
+    const cfgRes = await fetch(`/api/config?r=${encodeURIComponent(slug)}`);
     config = await cfgRes.json();
-    menu = await menuRes.json();
 
     $('staffLogo').textContent = config.emoji || '🍽️';
-    $('staffRestName').textContent = `${config.name} — Staff Command`;
-    $('staffPlanBadge').textContent = `${config.plan?.name || 'DineFlow Pro'} (₹${config.plan?.fee || 999}/mo) • Key: ${config.plan?.licenseKey || 'ACTIVE'}`;
-    $('staffCustLink').href = `/?r=${encodeURIComponent(slug)}&table=T-01`;
-
-    $('toggleSvcWaiter').checked = config.services?.waiterCall !== false;
-    $('toggleSvcWifi').checked = config.services?.wifiAccess !== false;
-    $('toggleSvcArcade').checked = config.services?.arcadeGames !== false;
+    $('staffRestName').textContent = `${config.name} — Staff & Kitchen`;
+    document.title = `${config.name} — Staff & Kitchen`;
 
     const sel = $('qrTableSelect');
     sel.innerHTML = '';
@@ -74,7 +63,6 @@
     });
     sel.onchange = () => renderTableQR(sel.value);
     renderTableQR(config.tables[0]);
-    renderMenuManager();
   }
 
   function renderTableQR(table) {
@@ -91,19 +79,8 @@
     ]);
     const orders = await ordersRes.json();
     const calls = await callsRes.json();
-    renderKPIs(orders, calls);
     renderCalls(calls);
     renderOrders(orders);
-  }
-
-  function renderKPIs(orders, calls) {
-    const rev = orders.reduce((s, o) => s + (Number(o.total) || 0), 0);
-    const activeOrders = orders.filter((o) => o.status !== 'Served').length;
-    const openCalls = calls.filter((c) => c.status !== 'Resolved').length;
-    $('kpiRevenue').textContent = `₹${rev}`;
-    $('kpiActiveOrders').textContent = String(activeOrders);
-    $('kpiOpenCalls').textContent = String(openCalls);
-    $('kpiMenuCount').textContent = String(menu.length);
   }
 
   function renderCalls(calls) {
@@ -116,7 +93,7 @@
       return;
     }
 
-    el.innerHTML = calls.slice(0, 12).map((c) => `
+    el.innerHTML = calls.slice(0, 15).map((c) => `
       <div style="padding:10px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:8px;">
         <div>
           <div style="font-weight:700;font-size:0.9rem;">🪑 ${c.table} — ${c.reason}</div>
@@ -220,93 +197,6 @@
       });
     });
   }
-
-  function renderMenuManager() {
-    $('kpiMenuCount').textContent = String(menu.length);
-    const el = $('staffMenuList');
-    if (menu.length === 0) {
-      el.innerHTML = '<p style="font-size:0.84rem;color:var(--text-muted);">No dishes yet. Add your first dish above!</p>';
-      return;
-    }
-    el.innerHTML = menu.map((m) => `
-      <div style="padding:8px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-        <div>
-          <span style="font-weight:700;font-size:0.88rem;">${m.emoji} ${m.name}</span>
-          <span style="font-size:0.78rem;color:var(--text-muted);"> • ₹${m.price} • ${m.category}</span>
-          ${m.available === false ? '<span class="status-pill status-Waiting" style="margin-left:4px;">Sold Out</span>' : ''}
-        </div>
-        <div style="display:flex;gap:6px;">
-          <button class="btn btn-outline btn-sm" data-toggle-avail="${m.id}" data-avail="${m.available !== false}">${m.available === false ? 'Mark Available' : 'Sold Out'}</button>
-          <button class="btn btn-sm" style="background:var(--red-soft);color:#f87171;" data-del-menu="${m.id}">Delete</button>
-        </div>
-      </div>
-    `).join('');
-
-    el.querySelectorAll('[data-toggle-avail]').forEach((b) => {
-      b.addEventListener('click', async () => {
-        const nextAvail = b.dataset.avail !== 'true';
-        await fetch(`/api/menu/${b.dataset.toggleAvail}?r=${encodeURIComponent(slug)}`, {
-          method: 'PATCH',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ available: nextAvail })
-        });
-        await loadRestaurantContext();
-      });
-    });
-
-    el.querySelectorAll('[data-del-menu]').forEach((b) => {
-      b.addEventListener('click', async () => {
-        await fetch(`/api/menu/${b.dataset.delMenu}?r=${encodeURIComponent(slug)}`, { method: 'DELETE' });
-        showToast('Dish removed from menu');
-        await loadRestaurantContext();
-      });
-    });
-  }
-
-  $('addDishBtn').addEventListener('click', async () => {
-    const name = $('newDishName').value.trim();
-    const price = Number($('newDishPrice').value);
-    if (!name || !price || price < 10) {
-      showToast('Enter a valid dish name and price (₹10+).');
-      return;
-    }
-    const res = await fetch(`/api/menu?r=${encodeURIComponent(slug)}`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        name,
-        price,
-        category: $('newDishCat').value.trim() || 'Curries & Mains',
-        diet: $('newDishDiet').value,
-        emoji: $('newDishEmoji').value.trim() || '🍽️',
-        description: $('newDishDesc').value.trim()
-      })
-    });
-    if (res.ok) {
-      $('newDishName').value = '';
-      $('newDishPrice').value = '';
-      $('newDishDesc').value = '';
-      showToast(`Added "${name}" to menu!`);
-      await loadRestaurantContext();
-    }
-  });
-
-  $('saveServicesBtn').addEventListener('click', async () => {
-    const res = await fetch(`/api/restaurants/${encodeURIComponent(slug)}/services`, {
-      method: 'PATCH',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        services: {
-          waiterCall: $('toggleSvcWaiter').checked,
-          wifiAccess: $('toggleSvcWifi').checked,
-          arcadeGames: $('toggleSvcArcade').checked
-        }
-      })
-    });
-    if (res.ok) {
-      showToast('Restaurant services updated!');
-    }
-  });
 
   function connectSSE() {
     const es = new EventSource('/api/events');

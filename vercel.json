@@ -1,8 +1,9 @@
 {
   "rewrites": [
     { "source": "/staff", "destination": "/staff.html" },
-    { "source": "/partners", "destination": "/partners.html" },
-    { "source": "/onboard", "destination": "/partners.html" },
+    { "source": "/owner", "destination": "/owner.html" },
+    { "source": "/partners", "destination": "/owner.html" },
+    { "source": "/onboard", "destination": "/owner.html" },
     { "source": "/api/(.*)", "destination": "/api/index.js" }
   ]
 }
