@@ -1,5 +1,6 @@
 (function () {
   const state = {
+    slug: 'darbar-tandoor',
     config: null,
     menu: [],
     table: 'T-01',
@@ -60,16 +61,21 @@
   async function init() {
     const params = new URLSearchParams(window.location.search);
     const urlTable = params.get('table');
+    if (params.get('r')) state.slug = params.get('r');
 
+    const rQuery = `r=${encodeURIComponent(state.slug)}`;
     const [cfgRes, menuRes] = await Promise.all([
-      fetch('/api/config'),
-      fetch('/api/menu')
+      fetch(`/api/config?${rQuery}`),
+      fetch(`/api/menu?${rQuery}`)
     ]);
     state.config = await cfgRes.json();
+    state.slug = state.config.slug || state.slug;
     state.menu = await menuRes.json();
 
     if (urlTable && state.config.tables.includes(urlTable)) {
       state.table = urlTable;
+    } else if (state.config.tables.length > 0) {
+      state.table = state.config.tables[0];
     }
 
     const sel = $('tableSelect');
@@ -78,6 +84,7 @@
     sel.addEventListener('change', () => {
       state.table = sel.value;
       const u = new URL(window.location.href);
+      u.searchParams.set('r', state.slug);
       u.searchParams.set('table', state.table);
       window.history.replaceState({}, '', u);
       syncTableLabels();
@@ -85,9 +92,13 @@
       loadOrders();
     });
 
+    $('restLogo').textContent = state.config.emoji || '🍽️';
     $('restName').textContent = state.config.name;
     $('restTagline').textContent = state.config.tagline;
+    document.title = `${state.config.name} — Smart QR Table Waiter`;
+    $('staffLinkBtn').href = `/staff?r=${encodeURIComponent(state.slug)}`;
 
+    applyServiceToggles();
     syncTableLabels();
     renderCategories();
     renderMenu();
@@ -97,6 +108,17 @@
     await loadOrders();
     connectSSE();
     setInterval(loadOrders, 5000);
+  }
+
+  function applyServiceToggles() {
+    const svc = (state.config && state.config.services) || { waiterCall: true, wifiAccess: true, arcadeGames: true };
+    $('fabCallWaiter').classList.toggle('hidden', !svc.waiterCall);
+    $('heroCallWaiter').classList.toggle('hidden', !svc.waiterCall);
+    $('openWifiBtn').classList.toggle('hidden', !svc.wifiAccess);
+    $('heroWifi').classList.toggle('hidden', !svc.wifiAccess);
+    $('heroGames').classList.toggle('hidden', !svc.arcadeGames);
+    const arcadeTab = document.querySelector('.nav-tab[data-tab="arcade"]');
+    if (arcadeTab) arcadeTab.classList.toggle('hidden', !svc.arcadeGames);
   }
 
   function syncTableLabels() {
@@ -155,7 +177,9 @@
             <div class="price">₹${item.price}</div>
             <div class="prep-time">⏱️ ${item.prepTime}</div>
           </div>
-          <button class="add-btn" data-id="${item.id}">+ Customize</button>
+          ${item.available === false
+            ? '<span class="status-pill status-Waiting">Sold Out</span>'
+            : `<button class="add-btn" data-id="${item.id}">+ Customize</button>`}
         </div>
       </article>
     `).join('');
@@ -391,7 +415,7 @@
     const res = await fetch('/api/coupons/validate', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ code, subtotal: getCartSubtotal() })
+      body: JSON.stringify({ code, subtotal: getCartSubtotal(), restaurantSlug: state.slug })
     });
     const data = await res.json();
     if (!res.ok) {
@@ -420,6 +444,7 @@
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
+        restaurantSlug: state.slug,
         table: state.table,
         customerName: $('guestName').value.trim() || 'Guest',
         items: state.cart,
@@ -496,7 +521,7 @@
     const res = await fetch('/api/waiter-calls', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ table: state.table, reason, note })
+      body: JSON.stringify({ restaurantSlug: state.slug, table: state.table, reason, note })
     });
     if (res.ok) {
       closeModal('waiterModal');
@@ -537,7 +562,7 @@
   }
 
   async function loadCoupons() {
-    const res = await fetch(`/api/coupons?table=${encodeURIComponent(state.table)}`);
+    const res = await fetch(`/api/coupons?r=${encodeURIComponent(state.slug)}&table=${encodeURIComponent(state.table)}`);
     if (res.ok) {
       state.coupons = await res.json();
       renderCouponWallet();
@@ -548,7 +573,7 @@
     const res = await fetch('/api/coupons/claim', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ ...payload, table: state.table })
+      body: JSON.stringify({ ...payload, restaurantSlug: state.slug, table: state.table })
     });
     if (!res.ok) return null;
     const coupon = await res.json();
@@ -588,7 +613,7 @@
 
   // Live Orders
   async function loadOrders() {
-    const res = await fetch(`/api/orders?table=${encodeURIComponent(state.table)}`);
+    const res = await fetch(`/api/orders?r=${encodeURIComponent(state.slug)}&table=${encodeURIComponent(state.table)}`);
     state.orders = await res.json();
     renderOrders();
   }
@@ -634,14 +659,14 @@
     const es = new EventSource('/api/events');
     es.addEventListener('order_updated', (e) => {
       const order = JSON.parse(e.data);
-      if (order.table === state.table) {
+      if (order.table === state.table && (!order.restaurantSlug || order.restaurantSlug === state.slug)) {
         loadOrders();
         showToast(`🍽️ Order ${order.id} is now ${order.status}`);
       }
     });
     es.addEventListener('waiter_updated', (e) => {
       const call = JSON.parse(e.data);
-      if (call.table === state.table) {
+      if (call.table === state.table && (!call.restaurantSlug || call.restaurantSlug === state.slug)) {
         showToast(`👋 Waiter update: ${call.status}`);
       }
     });

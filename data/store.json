@@ -1,73 +1,417 @@
 {
-  "orders": [
+  "restaurants": [
     {
-      "id": "ORD-164290",
-      "table": "T-03",
-      "customerName": "Guest",
-      "items": [
+      "slug": "darbar-tandoor",
+      "name": "Darbar & Tandoor",
+      "tagline": "Royal Indian Kitchen & Chai Bar",
+      "emoji": "🪔",
+      "city": "New Delhi",
+      "ownerName": "Darbar Hospitality",
+      "wifi": {
+        "ssid": "DarbarGuest_5G",
+        "password": "MasalaChai2026",
+        "security": "WPA"
+      },
+      "upi": {
+        "vpa": "darbartandoor@okicici",
+        "merchantName": "Darbar & Tandoor"
+      },
+      "tables": [
+        "T-01",
+        "T-02",
+        "T-03",
+        "T-04",
+        "T-05",
+        "T-06",
+        "T-07",
+        "T-08",
+        "T-09",
+        "T-10",
+        "T-11",
+        "T-12"
+      ],
+      "taxRate": 0.05,
+      "services": {
+        "waiterCall": true,
+        "wifiAccess": true,
+        "arcadeGames": true
+      },
+      "plan": {
+        "name": "DineFlow Pro",
+        "fee": 999,
+        "billing": "Monthly",
+        "status": "Active",
+        "licenseKey": "DF-PRO-DARBAR",
+        "paidAt": "2026-11-01T10:00:00.000Z",
+        "paymentMethod": "UPI"
+      },
+      "menu": [
+        {
+          "id": "m1",
+          "name": "Dahi Puri Chaat",
+          "category": "Chaat & Starters",
+          "price": 180,
+          "diet": "Veg",
+          "special": false,
+          "available": true,
+          "prepTime": "8 min",
+          "emoji": "🥟",
+          "description": "Crisp hollow puris stuffed with spiced potatoes, chilled sweet yogurt, tamarind & mint-coriander chutneys.",
+          "addons": [
+            {
+              "id": "a1",
+              "name": "Extra Sev & Pomegranate",
+              "price": 30
+            },
+            {
+              "id": "a2",
+              "name": "Extra Sweet Yogurt",
+              "price": 35
+            }
+          ]
+        },
+        {
+          "id": "m2",
+          "name": "Samosa Chaat Platter",
+          "category": "Chaat & Starters",
+          "price": 190,
+          "diet": "Vegan",
+          "special": false,
+          "available": true,
+          "prepTime": "10 min",
+          "emoji": "🥙",
+          "description": "Crushed Punjabi samosas topped with tangy chana masala, tamarind glaze, red onions & fresh coriander.",
+          "addons": [
+            {
+              "id": "a1",
+              "name": "Extra Sev & Pomegranate",
+              "price": 30
+            },
+            {
+              "id": "a3",
+              "name": "Mint Chutney Bowl",
+              "price": 25
+            }
+          ]
+        },
         {
           "id": "m3",
           "name": "Smoked Paneer Tikka",
+          "category": "Tandoor & Kebabs",
+          "price": 320,
+          "diet": "Veg",
+          "special": true,
+          "available": true,
+          "prepTime": "14 min",
           "emoji": "🍢",
-          "portion": "Full / Sharing (+₹120)",
-          "spice": "Medium (Desi)",
-          "addons": [],
-          "notes": "",
-          "qty": 1,
-          "unitPrice": 440
+          "description": "Char-grilled cottage cheese marinated in hung curd, Kashmiri chili, and kasuri methi with mint chutney.",
+          "addons": [
+            {
+              "id": "a3",
+              "name": "Extra Mint Chutney",
+              "price": 25
+            },
+            {
+              "id": "a4",
+              "name": "Amul Butter Glaze",
+              "price": 45
+            }
+          ]
+        },
+        {
+          "id": "m4",
+          "name": "Murgh Malai Kebab",
+          "category": "Tandoor & Kebabs",
+          "price": 380,
+          "diet": "Non-Veg",
+          "special": true,
+          "available": true,
+          "prepTime": "16 min",
+          "emoji": "🍗",
+          "description": "Succulent chicken morsels marinated in cashew cream, green cardamom, white pepper & roasted in the tandoor.",
+          "addons": [
+            {
+              "id": "a3",
+              "name": "Extra Mint Chutney",
+              "price": 25
+            },
+            {
+              "id": "a5",
+              "name": "Lachha Onion Salad",
+              "price": 40
+            }
+          ]
+        },
+        {
+          "id": "m5",
+          "name": "Old Delhi Butter Chicken",
+          "category": "Curries & Mains",
+          "price": 460,
+          "diet": "Non-Veg",
+          "special": true,
+          "available": true,
+          "prepTime": "18 min",
+          "emoji": "🍛",
+          "description": "Tandoori chicken tikka simmered in velvety tomato-butter gravy finished with cream & kasuri methi.",
+          "addons": [
+            {
+              "id": "a6",
+              "name": "Garlic Butter Naan",
+              "price": 65
+            },
+            {
+              "id": "a7",
+              "name": "Jeera Rice Bowl",
+              "price": 120
+            }
+          ]
+        },
+        {
+          "id": "m6",
+          "name": "Paneer Butter Masala",
+          "category": "Curries & Mains",
+          "price": 380,
+          "diet": "Veg",
+          "special": false,
+          "available": true,
+          "prepTime": "15 min",
+          "emoji": "🧈",
+          "description": "Soft malai paneer cubes cooked in rich spiced tomato-cashew makhani sauce with a swirl of fresh cream.",
+          "addons": [
+            {
+              "id": "a6",
+              "name": "Garlic Butter Naan",
+              "price": 65
+            },
+            {
+              "id": "a8",
+              "name": "Extra Paneer Cubes",
+              "price": 85
+            }
+          ]
+        },
+        {
+          "id": "m7",
+          "name": "Slow-Simmered Dal Makhani",
+          "category": "Curries & Mains",
+          "price": 340,
+          "diet": "Veg",
+          "special": true,
+          "available": true,
+          "prepTime": "15 min",
+          "emoji": "🍲",
+          "description": "24-hour slow-cooked whole black urad lentils finished with white butter, ginger juliennes & cream.",
+          "addons": [
+            {
+              "id": "a6",
+              "name": "Garlic Butter Naan",
+              "price": 65
+            },
+            {
+              "id": "a9",
+              "name": "Desi Ghee Tadka",
+              "price": 45
+            }
+          ]
+        },
+        {
+          "id": "m8",
+          "name": "Amritsari Chana Masala",
+          "category": "Curries & Mains",
+          "price": 290,
+          "diet": "Vegan",
+          "special": false,
+          "available": true,
+          "prepTime": "14 min",
+          "emoji": "🫘",
+          "description": "Slow-braised chickpeas in roasted anardana, black cardamom, and ginger-tea masala.",
+          "addons": [
+            {
+              "id": "a10",
+              "name": "Tandoori Roti (2 pcs)",
+              "price": 70
+            },
+            {
+              "id": "a7",
+              "name": "Jeera Rice Bowl",
+              "price": 120
+            }
+          ]
+        },
+        {
+          "id": "m9",
+          "name": "Hyderabadi Chicken Dum Biryani",
+          "category": "Biryani & Breads",
+          "price": 440,
+          "diet": "Non-Veg",
+          "special": true,
+          "available": true,
+          "prepTime": "20 min",
+          "emoji": "🍚",
+          "description": "Long-grain aged basmati rice layered with saffron-marinated chicken, caramelized onions & mint, served with raita.",
+          "addons": [
+            {
+              "id": "a11",
+              "name": "Extra Boondi Raita",
+              "price": 45
+            },
+            {
+              "id": "a12",
+              "name": "Mirchi Ka Salan",
+              "price": 55
+            }
+          ]
+        },
+        {
+          "id": "m10",
+          "name": "Subz Dum Biryani",
+          "category": "Biryani & Breads",
+          "price": 360,
+          "diet": "Vegan",
+          "special": false,
+          "available": true,
+          "prepTime": "18 min",
+          "emoji": "🌿",
+          "description": "Fragrant basmati rice slow-steamed with seasonal vegetables, rose water, saffron & whole garam masala.",
+          "addons": [
+            {
+              "id": "a12",
+              "name": "Mirchi Ka Salan",
+              "price": 55
+            },
+            {
+              "id": "a13",
+              "name": "Roasted Papad & Pickle",
+              "price": 35
+            }
+          ]
+        },
+        {
+          "id": "m11",
+          "name": "Garlic Butter Naan Basket",
+          "category": "Biryani & Breads",
+          "price": 130,
+          "diet": "Veg",
+          "special": false,
+          "available": true,
+          "prepTime": "8 min",
+          "emoji": "🫓",
+          "description": "Two blistered tandoori naans brushed with roasted garlic, fresh coriander & salted butter.",
+          "addons": [
+            {
+              "id": "a14",
+              "name": "Stuffed Cheese Upgrade",
+              "price": 60
+            }
+          ]
+        },
+        {
+          "id": "m12",
+          "name": "Kesar Mango Lassi",
+          "category": "Beverages",
+          "price": 160,
+          "diet": "Veg",
+          "special": true,
+          "available": true,
+          "prepTime": "5 min",
+          "emoji": "🥭",
+          "description": "Chilled Alphonso mango & churned dahi smoothie topped with Kashmiri saffron strands and crushed pistachios.",
+          "addons": [
+            {
+              "id": "a15",
+              "name": "Extra Pistachio & Almond",
+              "price": 40
+            }
+          ]
+        },
+        {
+          "id": "m13",
+          "name": "Kulhad Masala Chai",
+          "category": "Beverages",
+          "price": 90,
+          "diet": "Veg",
+          "special": false,
+          "available": true,
+          "prepTime": "6 min",
+          "emoji": "🫖",
+          "description": "Assam CTC tea simmered with crushed ginger, green cardamom, cloves & milk, served in an earthen clay cup.",
+          "addons": [
+            {
+              "id": "a16",
+              "name": "Bun Maska Side",
+              "price": 65
+            }
+          ]
+        },
+        {
+          "id": "m14",
+          "name": "Fresh Nimbu Shikanji",
+          "category": "Beverages",
+          "price": 110,
+          "diet": "Vegan",
+          "special": false,
+          "available": true,
+          "prepTime": "4 min",
+          "emoji": "🍋",
+          "description": "Sparkling lime cooler spiced with roasted cumin, black salt, mint leaves & jaggery syrup.",
+          "addons": [
+            {
+              "id": "a17",
+              "name": "Sabja (Basil) Seeds",
+              "price": 25
+            }
+          ]
+        },
+        {
+          "id": "m15",
+          "name": "Warm Gulab Jamun with Rabri",
+          "category": "Desserts",
+          "price": 180,
+          "diet": "Veg",
+          "special": true,
+          "available": true,
+          "prepTime": "8 min",
+          "emoji": "🍮",
+          "description": "Melt-in-mouth khoya dumplings soaked in warm cardamom-rose syrup, served over chilled saffron rabri.",
+          "addons": [
+            {
+              "id": "a18",
+              "name": "Vanilla Bean Ice Cream Scoop",
+              "price": 65
+            }
+          ]
+        },
+        {
+          "id": "m16",
+          "name": "Kesar Pista Matka Kulfi",
+          "category": "Desserts",
+          "price": 170,
+          "diet": "Veg",
+          "special": false,
+          "available": true,
+          "prepTime": "5 min",
+          "emoji": "🍨",
+          "description": "Traditional slow-reduced milk kulfi infused with saffron, green cardamom & roasted Iranian pistachios.",
+          "addons": [
+            {
+              "id": "a19",
+              "name": "Falooda Sev Topping",
+              "price": 45
+            }
+          ]
         }
-      ],
-      "subtotal": 440,
-      "discount": 44,
-      "couponCode": "WELCOME10",
-      "tax": 20,
-      "tip": 0,
-      "total": 416,
-      "paymentMethod": "Cash",
-      "paymentStatus": "Paid",
-      "paymentRef": null,
-      "status": "Served",
-      "createdAt": "2026-11-28T19:29:24.290Z",
-      "updatedAt": "2026-11-28T19:29:53.021Z"
+      ]
     }
   ],
-  "waiterCalls": [
-    {
-      "id": "CALL-07593",
-      "table": "T-01",
-      "reason": "Water / Refill",
-      "note": "",
-      "status": "Resolved",
-      "createdAt": "2026-11-28T12:51:47.593Z",
-      "updatedAt": "2026-11-28T12:51:53.020Z"
-    }
-  ],
+  "orders": [],
+  "waiterCalls": [],
   "coupons": [
-    {
-      "code": "MEM1201J25",
-      "discountPercent": 0,
-      "flatDiscount": 120,
-      "label": "₹120 OFF (Memory Match Winner)",
-      "game": "Memory Match",
-      "table": "T-01",
-      "used": false,
-      "createdAt": "2026-11-28T12:51:14.706Z"
-    },
-    {
-      "code": "VIP200O47",
-      "discountPercent": 20,
-      "flatDiscount": 0,
-      "label": "20% OFF (Flavor Wheel)",
-      "game": "Flavor Wheel",
-      "table": "T-01",
-      "used": false,
-      "createdAt": "2026-11-28T12:50:42.103Z"
-    },
     {
       "code": "WELCOME10",
       "discountPercent": 10,
       "flatDiscount": 0,
       "label": "10% Welcome Discount",
+      "restaurantSlug": "ALL",
       "table": "ALL",
       "used": false
     }

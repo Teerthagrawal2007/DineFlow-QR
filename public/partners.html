@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DineFlow QR for Restaurants — ₹999/mo Partner Onboarding</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-logo">🚀</div>
+        <div>
+          <div class="brand-title">DineFlow QR — Partner Platform</div>
+          <div class="brand-sub">Launch your restaurant's digital QR waiter in 2 minutes</div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <a href="/?table=T-01" class="icon-btn" style="text-decoration:none;">🍽️ Demo Menu</a>
+        <a href="/staff" class="icon-btn" style="text-decoration:none;">🧑‍🍳 Staff Panel</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero Plan Banner -->
+    <div class="panel" style="margin-bottom:20px;background:linear-gradient(135deg, rgba(245,158,11,0.14), rgba(234,88,12,0.06));border-color:rgba(245,158,11,0.35);">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;">
+        <div style="max-width:640px;">
+          <span class="special-tag" style="margin-bottom:8px;display:inline-block;">DINEFLOW PRO MEMBERSHIP</span>
+          <h2 style="font-size:1.45rem;margin-bottom:6px;justify-content:flex-start;">One Platform for Every Restaurant</h2>
+          <p style="font-size:0.9rem;color:var(--text-muted);">
+            Onboard your restaurant with a custom menu, table QR codes, real-time kitchen &amp; waiter alerts, complimentary Wi-Fi QR, waiting-time games, and UPI/Card/Cash checkout.
+          </p>
+        </div>
+        <div style="background:var(--surface);border:1px solid var(--accent);border-radius:16px;padding:16px 22px;text-align:center;min-width:210px;">
+          <div style="font-size:0.78rem;color:var(--text-muted);text-transform:uppercase;font-weight:700;">All-Inclusive Plan</div>
+          <div style="font-size:2rem;font-weight:800;color:var(--accent);line-height:1.15;">₹999<span style="font-size:0.85rem;color:var(--text-muted);font-weight:600;">/mo</span></div>
+          <div style="font-size:0.76rem;color:var(--green);margin-top:4px;">✓ Instant Activation • Zero Commission</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="staff-grid">
+      <!-- Left: Registration + ₹999 Payment -->
+      <div class="card">
+        <h2 style="font-size:1.1rem;margin-bottom:12px;">🏪 Register Restaurant &amp; Pay ₹999</h2>
+
+        <div class="form-group">
+          <label>Restaurant Name *</label>
+          <input class="form-input" id="pName" placeholder="e.g., Spice Garden Kitchen" />
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 90px;gap:10px;">
+          <div class="form-group">
+            <label>Tagline</label>
+            <input class="form-input" id="pTagline" placeholder="e.g., Authentic Coastal & Tandoor" />
+          </div>
+          <div class="form-group">
+            <label>Logo</label>
+            <select class="form-select" id="pEmoji">
+              <option value="🍛">🍛</option>
+              <option value="🪔">🪔</option>
+              <option value="🍕">🍕</option>
+              <option value="☕">☕</option>
+              <option value="🍜">🍜</option>
+              <option value="🥘">🥘</option>
+              <option value="🧁">🧁</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div class="form-group">
+            <label>Owner / Manager Name</label>
+            <input class="form-input" id="pOwner" placeholder="e.g., Rohan Sharma" />
+          </div>
+          <div class="form-group">
+            <label>City</label>
+            <input class="form-input" id="pCity" placeholder="e.g., Bengaluru" />
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div class="form-group">
+            <label>Number of Tables</label>
+            <input class="form-input" id="pTables" type="number" min="2" max="30" value="10" />
+          </div>
+          <div class="form-group">
+            <label>Merchant UPI ID (for guest bills)</label>
+            <input class="form-input" id="pUpi" placeholder="e.g., spicegarden@okaxis" />
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div class="form-group">
+            <label>Guest Wi-Fi SSID</label>
+            <input class="form-input" id="pWifiSsid" placeholder="e.g., SpiceGarden_5G" />
+          </div>
+          <div class="form-group">
+            <label>Guest Wi-Fi Password</label>
+            <input class="form-input" id="pWifiPass" placeholder="e.g., Welcome2026" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Services to Enable</label>
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            <label class="addon-row" style="margin-bottom:0;cursor:pointer;">
+              <span>🔔 One-Tap Call Waiter Queue</span>
+              <input type="checkbox" id="svcWaiter" checked />
+            </label>
+            <label class="addon-row" style="margin-bottom:0;cursor:pointer;">
+              <span>📶 Complimentary Wi-Fi QR Card</span>
+              <input type="checkbox" id="svcWifi" checked />
+            </label>
+            <label class="addon-row" style="margin-bottom:0;cursor:pointer;">
+              <span>🎮 Waiting-Time Arcade &amp; Coupons</span>
+              <input type="checkbox" id="svcArcade" checked />
+            </label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Add Starter Dishes (Optional — you can also add more in Staff Panel)</label>
+          <div style="display:grid;grid-template-columns:1fr 90px 95px auto;gap:6px;margin-bottom:8px;">
+            <input class="form-input" id="sDishName" placeholder="Dish name" />
+            <input class="form-input" id="sDishPrice" type="number" placeholder="₹ Price" />
+            <select class="form-select" id="sDishDiet">
+              <option value="Veg">Veg</option>
+              <option value="Vegan">Vegan</option>
+              <option value="Non-Veg">Non-Veg</option>
+            </select>
+            <button type="button" class="btn btn-soft" id="addStarterDishBtn">+ Add</button>
+          </div>
+          <div id="starterMenuList" style="font-size:0.82rem;color:var(--text-muted);"></div>
+        </div>
+
+        <div class="form-group">
+          <label>Membership Payment Method (₹999)</label>
+          <div class="option-grid" id="memPayMethods">
+            <button type="button" class="option-pill selected" data-method="UPI">📱 UPI (₹999)</button>
+            <button type="button" class="option-pill" data-method="Card">💳 Card</button>
+            <button type="button" class="option-pill" data-method="NetBanking">🏦 NetBanking</button>
+          </div>
+        </div>
+
+        <div id="memPanelUPI" style="background:var(--surface-2);padding:12px;border-radius:12px;margin-bottom:14px;text-align:center;">
+          <div class="qr-box" id="memUpiQr" style="margin-bottom:8px;"></div>
+          <div style="font-size:0.78rem;color:var(--text-muted);">Pay ₹999 to DineFlow SaaS • <code>dineflow.saas@okicici</code></div>
+        </div>
+
+        <div id="memPanelCard" class="hidden" style="background:var(--surface-2);padding:12px;border-radius:12px;margin-bottom:14px;">
+          <input class="form-input" id="memCardNum" placeholder="Card Number (e.g. 4532 •••• •••• 1234)" maxlength="19" />
+        </div>
+
+        <div id="memPanelNetBanking" class="hidden" style="background:var(--surface-2);padding:12px;border-radius:12px;margin-bottom:14px;">
+          <select class="form-select">
+            <option>HDFC Bank</option>
+            <option>ICICI Bank</option>
+            <option>State Bank of India</option>
+            <option>Axis Bank</option>
+          </select>
+        </div>
+
+        <button type="button" class="primary-btn" id="payOnboardBtn">Pay ₹999 &amp; Launch Restaurant →</button>
+      </div>
+
+      <!-- Right: Live Partner Directory & Activation Result -->
+      <div>
+        <div class="card hidden" id="activationCard" style="border-color:var(--green);background:rgba(16,185,129,0.08);">
+          <h2 style="font-size:1.1rem;color:var(--green);margin-bottom:8px;">✅ Membership Activated!</h2>
+          <div id="activationDetails" style="font-size:0.86rem;"></div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+            <h2 style="font-size:1.05rem;">🍽️ Active Partner Restaurants</h2>
+            <span class="badge-dot" id="partnerCount">0</span>
+          </div>
+          <div id="partnersList"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="/js/qr.js"></script>
+  <script src="/js/partners.js"></script>
+</body>
+</html>
