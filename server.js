@@ -1,5 +1,6 @@
 const http = require('http');
 const fs = require('fs');
+const os = require('os');
 const path = require('path');
 const url = require('url');
 
@@ -8,7 +9,7 @@ const IS_VERCEL = Boolean(process.env.VERCEL);
 const PUBLIC_DIR = path.join(__dirname, 'public');
 const DATA_DIR = path.join(__dirname, 'data');
 const SEED_STORE_PATH = path.join(DATA_DIR, 'store.json');
-const STORE_PATH = IS_VERCEL ? '/tmp/dineflow-store.json' : SEED_STORE_PATH;
+const STORE_PATH = IS_VERCEL ? path.join(os.tmpdir(), 'dineflow-store.json') : SEED_STORE_PATH;
 
 const DEFAULT_SLUG = 'darbar-tandoor';
 
