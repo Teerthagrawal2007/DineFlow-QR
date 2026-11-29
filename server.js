@@ -343,6 +343,7 @@ function readStore() {
     if (!Array.isArray(data.orders)) data.orders = [];
     if (!Array.isArray(data.waiterCalls)) data.waiterCalls = [];
     if (!Array.isArray(data.coupons)) data.coupons = [];
+    if (!Array.isArray(data.leads)) data.leads = [];
     return data;
   } catch {
     return createInitialStore();
@@ -474,6 +475,35 @@ async function requestHandler(req, res) {
     sseClients.add(res);
     req.on('close', () => sseClients.delete(res));
     return;
+  }
+
+  // Sales Leads (from /pricing)
+  if (method === 'GET' && pathname === '/api/leads') {
+    const store = readStore();
+    return sendJson(res, 200, store.leads);
+  }
+
+  if (method === 'POST' && pathname === '/api/leads') {
+    try {
+      const body = await parseBody(req);
+      if (!body.phone || !body.restaurantName) {
+        return sendJson(res, 400, { error: 'Restaurant name and phone/WhatsApp are required.' });
+      }
+      const store = readStore();
+      const lead = {
+        id: `LEAD-${Date.now().toString().slice(-5)}`,
+        ownerName: String(body.ownerName || 'Owner').trim(),
+        restaurantName: String(body.restaurantName).trim(),
+        phone: String(body.phone).trim(),
+        city: String(body.city || '').trim(),
+        createdAt: new Date().toISOString()
+      };
+      store.leads.unshift(lead);
+      writeStore(store);
+      return sendJson(res, 201, lead);
+    } catch (err) {
+      return sendJson(res, 400, { error: err.message });
+    }
   }
 
   // Restaurants list & onboarding (Multi-tenant SaaS)

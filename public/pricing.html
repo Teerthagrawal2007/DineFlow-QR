@@ -85,6 +85,42 @@
       </div>
     </div>
 
+    <!-- 3-Step Owner Setup + ROI Calculator + Lead Capture -->
+    <div class="staff-grid" style="margin-bottom:22px;">
+      <div class="card">
+        <h2 style="font-size:1.1rem;margin-bottom:10px;">💰 Monthly Savings Calculator (For Owners)</h2>
+        <p style="font-size:0.82rem;color:var(--text-muted);margin-bottom:12px;">See how much you save with DineFlow Pro (₹999/mo, 0% commission) vs. 22% platform commissions:</p>
+        <div class="form-group">
+          <label>Monthly Table / Direct Sales (₹): <strong id="roiSalesVal" style="color:var(--accent);">₹1,00,000</strong></label>
+          <input type="range" id="roiSlider" min="25000" max="500000" step="25000" value="100000" style="width:100%;" />
+        </div>
+        <div style="background:var(--surface-2);padding:14px;border-radius:12px;display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:center;">
+          <div>
+            <div style="font-size:0.75rem;color:var(--text-muted);">22% Commission Cost</div>
+            <div id="roiCommCost" style="font-size:1.25rem;font-weight:800;color:#f87171;">₹22,000/mo</div>
+          </div>
+          <div>
+            <div style="font-size:0.75rem;color:var(--text-muted);">Your Net Savings (Pro)</div>
+            <div id="roiSavings" style="font-size:1.25rem;font-weight:800;color:var(--green);">₹21,001/mo</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 style="font-size:1.1rem;margin-bottom:10px;">📞 Book a Free Demo / Callback</h2>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">
+          <input class="form-input" id="leadOwner" placeholder="Your Name" />
+          <input class="form-input" id="leadPhone" placeholder="WhatsApp / Phone *" />
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
+          <input class="form-input" id="leadRest" placeholder="Restaurant Name *" />
+          <input class="form-input" id="leadCity" placeholder="City" />
+        </div>
+        <button type="button" class="primary-btn" id="leadSubmitBtn">Request Callback →</button>
+        <div id="leadMsg" style="font-size:0.82rem;margin-top:8px;"></div>
+      </div>
+    </div>
+
     <!-- 3 Separated Portals Overview -->
     <div class="card">
       <h2 style="font-size:1.1rem;margin-bottom:12px;">🔗 Three Separate Role Portals Included</h2>
@@ -113,5 +149,43 @@
       </div>
     </div>
   </main>
+
+  <script>
+    (function () {
+      const slider = document.getElementById('roiSlider');
+      function updateRoi() {
+        const sales = Number(slider.value);
+        const comm = Math.round(sales * 0.22);
+        const save = Math.max(0, comm - 999);
+        document.getElementById('roiSalesVal').textContent = '₹' + sales.toLocaleString('en-IN');
+        document.getElementById('roiCommCost').textContent = '₹' + comm.toLocaleString('en-IN') + '/mo';
+        document.getElementById('roiSavings').textContent = '₹' + save.toLocaleString('en-IN') + '/mo';
+      }
+      slider.addEventListener('input', updateRoi);
+      updateRoi();
+
+      document.getElementById('leadSubmitBtn').addEventListener('click', async () => {
+        const msg = document.getElementById('leadMsg');
+        const res = await fetch('/api/leads', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            ownerName: document.getElementById('leadOwner').value,
+            phone: document.getElementById('leadPhone').value,
+            restaurantName: document.getElementById('leadRest').value,
+            city: document.getElementById('leadCity').value
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          msg.style.color = 'var(--red)';
+          msg.textContent = data.error || 'Could not submit.';
+          return;
+        }
+        msg.style.color = 'var(--green)';
+        msg.textContent = '✅ Request received (' + data.id + ')! Or click "Get DineFlow Pro" above to launch immediately.';
+      });
+    })();
+  </script>
 </body>
 </html>
