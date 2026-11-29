@@ -7,6 +7,8 @@
     { "source": "/owner", "destination": "/owner.html" },
     { "source": "/partners", "destination": "/owner.html" },
     { "source": "/onboard", "destination": "/owner.html" },
+    { "source": "/pricing", "destination": "/pricing.html" },
+    { "source": "/sell", "destination": "/pricing.html" },
     { "source": "/api/(.*)", "destination": "/api/index.js" }
   ]
 }

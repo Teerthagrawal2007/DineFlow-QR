@@ -23,12 +23,19 @@
     });
   });
 
+  let selectedPlanName = 'DineFlow Pro';
+  let selectedPlanFee = 999;
+
   async function init() {
     const params = new URLSearchParams(window.location.search);
     if (params.get('r')) slug = params.get('r');
-    if (window.location.pathname === '/partners' || window.location.pathname === '/onboard') {
+    if (params.get('plan')) selectedPlanName = params.get('plan');
+    if (params.get('fee')) selectedPlanFee = Number(params.get('fee')) || 999;
+    if (params.get('tab') === 'onboard' || window.location.pathname === '/partners' || window.location.pathname === '/onboard') {
       document.querySelector('[data-otab="onboard"]').click();
     }
+    const payBtn = $('payOnboardBtn');
+    if (payBtn) payBtn.textContent = `Pay ₹${selectedPlanFee}/mo (${selectedPlanName}) & Launch →`;
 
     renderMemUpiQr();
     renderStarterMenu();
@@ -256,7 +263,7 @@
 
   // Onboarding Tab
   function renderMemUpiQr() {
-    const uri = 'upi://pay?pa=dineflow.saas@okicici&pn=DineFlow%20QR%20SaaS&am=999&cu=INR&tn=DineFlow%20Pro%20Membership';
+    const uri = `upi://pay?pa=dineflow.saas@okicici&pn=DineFlow%20QR%20SaaS&am=${selectedPlanFee}&cu=INR&tn=${encodeURIComponent(selectedPlanName)}`;
     $('memUpiQr').innerHTML = renderQRCodeSVG(uri, 140);
   }
 
@@ -337,7 +344,8 @@
         wifiSsid: $('pWifiSsid').value.trim(),
         wifiPassword: $('pWifiPass').value.trim(),
         menu: starterMenu,
-        planFee: 999,
+        planName: selectedPlanName,
+        planFee: selectedPlanFee,
         paymentMethod
       })
     });

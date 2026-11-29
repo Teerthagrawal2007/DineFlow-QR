@@ -433,6 +433,7 @@ function serveStatic(req, res, pathname) {
   let target = pathname === '/' ? '/index.html' : pathname;
   if (target === '/staff') target = '/staff.html';
   if (target === '/owner' || target === '/partners' || target === '/onboard') target = '/owner.html';
+  if (target === '/pricing' || target === '/sell') target = '/pricing.html';
 
   const safePath = path.normalize(target).replace(/^(\.\.[/\\])+/, '');
   const fullPath = path.join(PUBLIC_DIR, safePath);
@@ -500,9 +501,10 @@ async function requestHandler(req, res) {
         return sendJson(res, 400, { error: 'Restaurant name is required.' });
       }
       const planFee = Number(body.planFee) || 999;
-      if (planFee < 999) {
-        return sendJson(res, 400, { error: 'Minimum ₹999 membership fee is required to activate.' });
+      if (planFee < 499) {
+        return sendJson(res, 400, { error: 'Valid monthly membership plan (₹499+) is required to activate.' });
       }
+      const planName = String(body.planName || (planFee >= 2499 ? 'Enterprise' : planFee >= 999 ? 'DineFlow Pro' : 'Starter'));
 
       const store = readStore();
       let baseSlug = slugify(body.slug || name);
@@ -570,7 +572,7 @@ async function requestHandler(req, res) {
           arcadeGames: body.services?.arcadeGames !== false
         },
         plan: {
-          name: 'DineFlow Pro',
+          name: planName,
           fee: planFee,
           billing: 'Monthly',
           status: 'Active',
